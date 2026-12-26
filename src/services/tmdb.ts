@@ -6,6 +6,7 @@
  */
 
 import { MediaItem, MediaType, CastMember, CrewMember, WatchProvider, SeasonInfo, EpisodeDetail } from '../types/movie';
+import { isTauriDesktop, tmdbFetchDesktop } from './desktopBridge';
 
 export const DEFAULT_TMDB_KEY = ''; // No embedded API key; configure a key in Settings or the server environment.
 
@@ -106,11 +107,23 @@ async function tmdbFetch(
   allowServerFallback = true
 ): Promise<any> {
   const urlParams = new URLSearchParams(params);
+  const trimmedCustom = customKey && customKey.trim() ? customKey.trim() : undefined;
+  const activeKey = trimmedCustom || (import.meta as any).env?.VITE_TMDB_API_KEY || DEFAULT_TMDB_KEY;
+
+  // In Tauri desktop, route TMDB requests directly through https://api.tmdb.org/3/ via Rust backend (with disk cache)
+  if (isTauriDesktop()) {
+    const queryStr = urlParams.toString();
+    const epWithParams = queryStr ? `${endpoint}?${queryStr}` : endpoint;
+    try {
+      return await tmdbFetchDesktop(epWithParams, activeKey);
+    } catch (err: any) {
+      throw new TMDBError(`TMDB API request failed: ${err?.message || err}`, 500, endpoint);
+    }
+  }
+
   urlParams.set('endpoint', endpoint);
 
   const headers: Record<string, string> = {};
-  const trimmedCustom = customKey && customKey.trim() ? customKey.trim() : undefined;
-  const activeKey = trimmedCustom || (import.meta as any).env?.VITE_TMDB_API_KEY;
   if (activeKey) {
     headers['x-tmdb-api-key'] = activeKey;
   }
