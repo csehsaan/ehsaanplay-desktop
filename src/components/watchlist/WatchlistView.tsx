@@ -493,7 +493,7 @@ export const WatchlistView: React.FC<WatchlistViewProps> = React.memo(({
     filters.searchQuery.length > 0;
 
   return (
-    <div className={`${CONTAINER_MAX_WIDTH_CLASS_MAP[watchlistCardSize] || 'max-w-7xl'} mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 pb-28 md:pb-16`}>
+    <div className={`${CONTAINER_MAX_WIDTH_CLASS_MAP[watchlistCardSize] || 'max-w-[1600px]'} mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 pb-28 lg:pb-12`}>
       {/* Header & Controls Bar */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
         <div>
@@ -797,7 +797,7 @@ export const WatchlistView: React.FC<WatchlistViewProps> = React.memo(({
                 ? 'grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5'
                 : watchlistCardSize >= 105
                 ? 'grid-cols-2 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5'
-                : 'grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6'
+                : 'grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 2xl:grid-cols-7'
             } ${
               GRID_EXPANDED_GAP_CLASS_MAP[watchlistCardSize] ||
               ((watchlistCardsPerRow >= 6 || watchlistCardSize <= 75)

@@ -1638,6 +1638,104 @@ a[role="button"]:active {
   animation: stickerFloatSlow 5.2s ease-in-out infinite;
 }
 
+/* ========================================================================== */
+/* MATERIAL 3 EXPRESSIVE DESIGN SYSTEM (Matched to ehsaanplay-native Android) */
+/* ========================================================================== */
+:root {
+  /* ShapeRadius.kt parity */
+  --m3-shape-none: 0px;
+  --m3-shape-xs: 4px;
+  --m3-shape-sm: 8px;
+  --m3-shape-md: 12px;
+  --m3-shape-lg: 16px;
+  --m3-shape-xl: 28px;
+  --m3-shape-full: 999px;
+
+  /* Expressive Motion */
+  --m3-motion-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --m3-motion-standard: cubic-bezier(0.2, 0, 0, 1);
+  --m3-motion-duration: 280ms;
+
+  /* MediaStatusColors.kt parity (Light) */
+  --m3-status-success-bg: #C4F18C;
+  --m3-status-success-on: #304F00;
+  --m3-status-pending-bg: #3B3B3B;
+  --m3-status-pending-on: #FFFFFF;
+  --m3-status-warning-bg: #FFDEA4;
+  --m3-status-warning-on: #5D4200;
+
+  /* Desktop Navigation Rail width */
+  --desktop-rail-width: 84px;
+}
+
+[data-theme="dark"],
+[data-theme="dark-olive"],
+[data-theme="oled-black"] {
+  /* MediaStatusColors.kt parity (Dark) */
+  --m3-status-success-bg: #16520E;
+  --m3-status-success-on: #B1F49D;
+  --m3-status-pending-bg: #D4D4D4;
+  --m3-status-pending-on: #000000;
+  --m3-status-warning-bg: #5D4200;
+  --m3-status-warning-on: #FFDEA4;
+}
+
+/* M3 Expressive Section Card (MediaSectionCard.kt feel) */
+.m3-section-card {
+  border-radius: var(--m3-shape-xl);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  transition: background-color var(--m3-motion-duration) var(--m3-motion-standard),
+    border-color var(--m3-motion-duration) var(--m3-motion-standard);
+}
+
+/* M3 Expressive Pill Button & Split Status Button (MediaStatusSection.kt) */
+.m3-pill-start {
+  border-radius: 24px 6px 6px 24px;
+}
+
+.m3-pill-end {
+  border-radius: 6px 24px 24px 6px;
+}
+
+/* M3 Expressive Desktop Layout helpers */
+@media (min-width: 1024px) {
+  .m3-desktop-shell {
+    padding-left: var(--desktop-rail-width);
+  }
+
+  .m3-desktop-container {
+    width: 100%;
+    max-width: 1600px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+/* Smooth Expressive scrollbar for desktop */
+@media (min-width: 1024px) {
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--border-subtle);
+    border-radius: 999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--text-muted);
+  }
+}
+
+
 
 
 

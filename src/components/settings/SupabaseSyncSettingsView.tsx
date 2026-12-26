@@ -45,6 +45,7 @@ import {
   testSupabaseConnection,
 } from '../../services/supabase/verification';
 import { ResumeDatabaseView } from './ResumeDatabaseView';
+import { DirectSyncPanel } from './DirectSyncPanel';
 import { SupabaseStorageUsageVisual } from './SupabaseStorageUsageVisual';
 import { SupabaseSetupGuide } from './SupabaseSetupGuide';
 import {
@@ -85,6 +86,23 @@ export const SupabaseSyncSettingsView: React.FC<SupabaseSyncSettingsViewProps> =
   onOpenResumePage,
 }) => {
   // Config form states
+  const [syncMethod, setSyncMethod] = useState<'signin' | 'direct'>(() => {
+    try {
+      const saved = localStorage.getItem('ehsaan_supabase_sync_method_v1');
+      if (saved === 'signin' || saved === 'direct') return saved;
+    } catch {
+      // ignore
+    }
+    return 'direct';
+  });
+  const handleSelectSyncMethod = (method: 'signin' | 'direct') => {
+    setSyncMethod(method);
+    try {
+      localStorage.setItem('ehsaan_supabase_sync_method_v1', method);
+    } catch {
+      // ignore
+    }
+  };
   const [projectUrl, setProjectUrl] = useState('');
   const [publishableKey, setPublishableKey] = useState('');
   const [showKey, setShowKey] = useState(false);
@@ -541,6 +559,63 @@ export const SupabaseSyncSettingsView: React.FC<SupabaseSyncSettingsViewProps> =
         </div>
       )}
 
+      {/* Sync Method Card Switcher */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <button
+          type="button"
+          onClick={() => handleSelectSyncMethod('direct')}
+          className={`text-left p-4 rounded-2xl border transition-all ${
+            syncMethod === 'direct'
+              ? 'bg-[var(--accent-primary)]/10 border-[var(--accent-primary)] shadow-sm'
+              : 'bg-[var(--bg-surface-card)] border-[var(--border-subtle)] hover:border-[var(--accent-primary)]/50'
+          }`}
+        >
+          <div className="flex items-center justify-between mb-1.5">
+            <span className="inline-flex items-center gap-2 text-sm font-bold text-[var(--text-primary)]">
+              <Database className="w-4 h-4 text-[var(--accent-primary)]" />
+              Direct Sync (Sync ID)
+            </span>
+            {syncMethod === 'direct' && (
+              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[var(--accent-primary)] text-[var(--bg-primary)]">
+                Active
+              </span>
+            )}
+          </div>
+          <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
+            Sync directly via table <code className="px-1 rounded bg-[var(--chip-bg)]">ehsaanplay_backups</code> &amp; Sync ID. Best for syncing with <strong>Ehsaanplay Native</strong>.
+          </p>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => handleSelectSyncMethod('signin')}
+          className={`text-left p-4 rounded-2xl border transition-all ${
+            syncMethod === 'signin'
+              ? 'bg-[var(--accent-primary)]/10 border-[var(--accent-primary)] shadow-sm'
+              : 'bg-[var(--bg-surface-card)] border-[var(--border-subtle)] hover:border-[var(--accent-primary)]/50'
+          }`}
+        >
+          <div className="flex items-center justify-between mb-1.5">
+            <span className="inline-flex items-center gap-2 text-sm font-bold text-[var(--text-primary)]">
+              <Mail className="w-4 h-4 text-[var(--accent-primary)]" />
+              Sign-In Sync (Account)
+            </span>
+            {syncMethod === 'signin' && (
+              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[var(--accent-primary)] text-[var(--bg-primary)]">
+                Active
+              </span>
+            )}
+          </div>
+          <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
+            Use email &amp; password authentication with the standard web multi-table Supabase schema.
+          </p>
+        </button>
+      </div>
+
+      {syncMethod === 'direct' ? (
+        <DirectSyncPanel onRefreshData={onRefreshData} />
+      ) : (
+      <>
       {/* Main Header Card */}
       <div className="bg-[var(--bg-surface-card)] rounded-3xl border border-[var(--border-subtle)] p-5 sm:p-6 shadow-2xs space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -1248,6 +1323,8 @@ export const SupabaseSyncSettingsView: React.FC<SupabaseSyncSettingsViewProps> =
             </button>
           </div>
         </div>
+      )}
+      </>
       )}
     </div>
   );

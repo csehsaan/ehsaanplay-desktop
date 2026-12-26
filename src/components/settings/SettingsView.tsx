@@ -3966,7 +3966,7 @@ export const SettingsView: React.FC<SettingsViewProps> = React.memo(({
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 pb-28 md:pb-16 text-[var(--text-primary)]">
+    <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 pb-28 lg:pb-12 text-[var(--text-primary)]">
       {/* ========================================================================= */}
       {/* MOBILE VIEW (< md): Topic Hub Menu or Sub-Page View                       */}
       {/* ========================================================================= */}

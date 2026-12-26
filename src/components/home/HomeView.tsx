@@ -278,7 +278,7 @@ export const HomeView: React.FC<HomeViewProps> = React.memo(({
 
   return (
     <div className="w-full pb-28 md:pb-16 animate-fade-in">
-      <div id="your-cinema-shelf" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 scroll-mt-16">
+      <div id="your-cinema-shelf" className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 scroll-mt-16">
         {/* Fallback Edit Pencil trigger if Dashboard is hidden so user can always customize Home */}
         {!isDashboardVisible && onUpdateHomeSections && (
           <div className="flex justify-end mb-4">

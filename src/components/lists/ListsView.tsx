@@ -174,7 +174,7 @@ export const ListsView: React.FC<ListsViewProps> = React.memo(({
   // If an AI Top Genre is opened, show its detail view
   if (activeSubView === 'trending_genres' && activeGenre) {
     return (
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 pb-28 md:pb-16 animate-page-switch">
+      <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 pb-28 lg:pb-12 animate-page-switch">
         <GenreTop50DetailView
           genre={activeGenre}
           geminiApiKey={settings?.geminiApiKey}
@@ -210,7 +210,7 @@ export const ListsView: React.FC<ListsViewProps> = React.memo(({
   const hasGeminiKey = Boolean(settings?.geminiApiKey && settings.geminiApiKey.trim().length > 0);
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 pb-28 md:pb-16 overflow-hidden">
+    <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 pb-28 lg:pb-12 overflow-hidden">
       {/* Top Header Bar */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 sm:mb-10">
         <div>

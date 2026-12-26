@@ -9,6 +9,7 @@ import { useMediaLibrary } from './hooks/useMediaLibrary';
 import { loadCustomLists, saveCustomLists, DEFAULT_HOME_SECTIONS } from './services/storage';
 import { Header } from './components/layout/Header';
 import { BottomNavigation } from './components/layout/BottomNavigation';
+import { DesktopNavRail } from './components/layout/DesktopNavRail';
 import { FloatingBackButton } from './components/layout/FloatingBackButton';
 import { OfflineToast } from './components/layout/OfflineToast';
 import { OfflineScreen } from './components/layout/OfflineScreen';
@@ -855,7 +856,17 @@ export default function App() {
   );
 
   return (
-    <div className="min-h-screen flex flex-col bg-[var(--bg-primary)] text-[var(--text-primary)] transition-colors duration-200 selection:bg-[var(--accent-primary)] selection:text-[var(--bg-primary)]">
+    <div className="min-h-screen flex flex-col bg-[var(--bg-primary)] text-[var(--text-primary)] transition-colors duration-200 selection:bg-[var(--accent-primary)] selection:text-[var(--bg-primary)] m3-desktop-shell">
+      {/* Desktop M3 Expressive Navigation Rail (lg+) */}
+      <DesktopNavRail
+        activeTab={activeTab}
+        onSelectTab={handleSelectTab}
+        onOpenSearch={handleOpenSearch}
+        onRandomPick={handleTriggerRandomGlobal}
+        watchlistCount={stats.watchlist}
+        listsCount={customLists.length}
+      />
+
       {/* Top Bar Navigation */}
       <Header
         activeTab={activeTab}
@@ -983,15 +994,17 @@ export default function App() {
         )}
       </main>
 
-      {/* Floating Pill Bottom Navigation / Liquid Morph Generate Bar */}
-      <BottomNavigation
-        activeTab={activeTab}
-        onSelectTab={handleSelectTab}
-        swapSearchAndLists={isSwappedNav}
-        onOpenSearch={handleOpenSearch}
-        onTriggerSwapConfirm={handleTriggerSwapConfirm}
-        genreMixAction={activeTab === 'lists' ? genreMixAction : null}
-      />
+      {/* Floating Pill Bottom Navigation / Liquid Morph Generate Bar (mobile/tablet only) */}
+      <div className="lg:hidden">
+        <BottomNavigation
+          activeTab={activeTab}
+          onSelectTab={handleSelectTab}
+          swapSearchAndLists={isSwappedNav}
+          onOpenSearch={handleOpenSearch}
+          onTriggerSwapConfirm={handleTriggerSwapConfirm}
+          genreMixAction={activeTab === 'lists' ? genreMixAction : null}
+        />
+      </div>
 
       {/* Floating Wavy Circular Back Arrow at Bottom-Left (visible everywhere except Home base, Start Guide, and Starter Bundle) */}
       <FloatingBackButton
